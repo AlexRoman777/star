@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.19
 
-FROM node:24.18.0-trixie-slim@sha256:ae91dcc111a68c9d2d81ff2a17bda61be126426176fde6fe7d08ab13b7f50573 AS build
+FROM node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS build
 ENV PNPM_HOME=/pnpm \
     PATH=/pnpm:$PATH
 WORKDIR /app
@@ -12,7 +12,7 @@ RUN --mount=type=cache,id=star-pnpm,target=/pnpm/store,sharing=locked \
 COPY frontend/ ./
 RUN pnpm run build
 
-FROM nginx:1.30.4-trixie@sha256:5cf90903deda2c5981b8ad05e7617ac010e389f0dde0ac83487c02c509281de6
+FROM nginx:1.31.0-trixie@sha256:800e7c98538c6bf725f5177e841aa720ae0ed1c378bbea368b6330bfe18a36b3
 ARG STAR_RELEASE_VERSION=unversioned
 ARG STAR_BUILD_GIT_SHA=unknown
 LABEL org.opencontainers.image.version="$STAR_RELEASE_VERSION" \
